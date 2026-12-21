@@ -1,0 +1,9 @@
+# 通过唯一 Unity TCP 连接调用白名单服务的内部桥接接口。
+string service
+# 业务负载序列化成 JSON 字符串，避免为每个 Unity 服务创建一套 ROS srv。
+string payload_json
+float64 timeout_sec
+---
+bool success
+string payload_json
+string error

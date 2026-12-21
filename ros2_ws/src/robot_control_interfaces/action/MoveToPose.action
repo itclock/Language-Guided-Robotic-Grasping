@@ -1,0 +1,14 @@
+# Goal：参考系下的末端目标，以及 MoveIt 规划速度参数。
+geometry_msgs/PoseStamped target_pose
+float64 planning_time
+float64 velocity_scaling
+float64 acceleration_scaling
+---
+# Result 同时返回实际执行过的轨迹，便于日志与复核。
+bool success
+string message
+trajectory_msgs/JointTrajectory trajectory
+---
+# Feedback：planning/executing 等阶段及归一化进度。
+string phase
+float64 progress

@@ -1,0 +1,7 @@
+# 用 Unity 实际读数或已验收轨迹终点更新下一次 MoveIt 的明确起点。
+string[] joint_names
+float64[] positions
+string source
+---
+bool success
+string message

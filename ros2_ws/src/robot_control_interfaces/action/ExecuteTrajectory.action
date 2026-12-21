@@ -1,0 +1,17 @@
+# Goal：MoveIt 生成、以 time_from_start 定时的完整关节轨迹。
+trajectory_msgs/JointTrajectory trajectory
+---
+bool success
+string message
+int64 final_command_id
+# 执行器最后成功发送的关节状态；control_server 用它更新 CommandedState。
+string[] last_commanded_joint_names
+float64[] last_commanded_positions
+# 仅当轨迹完整发送并通过 Unity 实际关节收敛验收时才为 true。
+bool commanded_state_safe_to_reuse
+---
+# Feedback：执行状态、墙钟时间、轨迹时长和已发送采样点数量。
+string state
+float64 elapsed_sec
+float64 duration_sec
+uint32 sent_commands

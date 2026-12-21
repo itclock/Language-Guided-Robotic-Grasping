@@ -1,0 +1,8 @@
+# 请求为空；读取 control_server 当前保存的“可信规划起点”。
+---
+# valid=false 表示上次执行失败/停止后必须先从 Unity 实际关节重新同步。
+bool valid
+string[] joint_names
+float64[] positions
+string source
+string message

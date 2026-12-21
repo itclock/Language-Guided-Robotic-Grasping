@@ -1,0 +1,93 @@
+{
+  "date": "2026-11-25",
+  "prompt": "the colorful cube",
+  "model": "vision_layer4_frozen_42",
+  "plan_id": "5d14d0792992",
+  "sensor_frame_id": "5-490a3e852abd498d87712c7ade3ccfb7",
+  "maximum_pad_penetration_m": 0.0008,
+  "model_identity": {
+    "grasp_checkpoint_sha256": "018598d60d38f916e1587829ad0799c4306c4f80583e73dc86ca11264ad12fde",
+    "pipeline_name": "VL-Grasp RefTR-R50 + FGC-GraspNet",
+    "service_version": "1.1.0",
+    "visual_checkpoint_sha256": "0203aff9b283318e90ca61237ab1d474caa3cc65a60773a10b595536ae545c52"
+  },
+  "camera": {
+    "camera_optical_frame_id": "unity_capture_camera_optical",
+    "cx": 319.5,
+    "cy": 239.5,
+    "depth_scale": 1000.0,
+    "fx": 432.971435546875,
+    "fy": 432.971435546875,
+    "height": 480,
+    "width": 640
+  },
+  "grounding": {
+    "bbox_xyxy_px": [
+      350.6640625,
+      230.0390625,
+      382.4609375,
+      263.5546875
+    ],
+    "mask_pixel_count": 803
+  },
+  "files": {
+    "input_depth_mm.png": {
+      "bytes": 9754,
+      "sha256": "92c07f81a04df2ccfb6280afd7ff58a5f2229897fbb5a064a58b902a0786e0e2"
+    },
+    "input_rgb.jpg": {
+      "bytes": 38796,
+      "sha256": "5ff44adb154c8fc2ef38a554d0c76f1c3395f1a0cc00d470fa1b3f216fca53f3"
+    },
+    "prediction_overlay.jpg": {
+      "bytes": 37865,
+      "sha256": "a9903ee679efdbaa55804e6bed91e099244a0930a412ae849947cd3b0c4db3e9"
+    },
+    "target_mask.png": {
+      "bytes": 515,
+      "sha256": "b43099b824dc79e127e57d63a7edf362430365160edcf2be3437cdc8230a0eb4"
+    }
+  },
+  "selected_candidate": {
+    "candidate_id": "5-490a3e852abd498d87712c7ade3ccfb7:f60a753ecbf9:g0001",
+    "grasp_center_xyz_m": [
+      0.2529866695404053,
+      -0.004656196106225252,
+      1.343999981880188
+    ],
+    "gripper_depth_m": 0.03999999910593033,
+    "gripper_height_m": 0.019999999552965164,
+    "gripper_width_m": 0.10000000149011612,
+    "model_score": 0.6746816039085388,
+    "object_id": -1,
+    "rank": 1,
+    "rotation_matrix_row_major": [
+      -0.1149248331785202,
+      -0.9541640877723694,
+      0.27633875608444214,
+      0.36639848351478577,
+      -0.29928386211395264,
+      -0.8810115456581116,
+      0.9233333468437195,
+      0.0,
+      0.38399943709373474
+    ]
+  },
+  "prepare_passed": true,
+  "preflight_passed": true,
+  "preflight_to_authorization_sec": 18.347,
+  "execution_success": true,
+  "execution_elapsed_sec": 27.465,
+  "native_contact": {
+    "sequence": 671015,
+    "dwell_steps": 20,
+    "left_gap_m": -5.765515211049628e-05,
+    "right_gap_m": -1.7322061540531085e-05
+  },
+  "reported_lift_m": 0.0802,
+  "reported_lift_precision_m": 0.0001,
+  "final_stationary": true,
+  "final_robot_error": false,
+  "final_attached": true,
+  "final_gripper_message": "auxiliary_hold_checked"
+}

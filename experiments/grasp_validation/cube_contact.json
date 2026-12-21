@@ -1,0 +1,100 @@
+{
+  "first_trial": {
+    "date": "2026-11-21",
+    "target_prompt": "the colorful cube",
+    "visual_model": "vision_layer4_frozen_42",
+    "parameter_change": {
+      "requested_change": "recovery tracking error limit 0.1 mm -> 1 mm",
+      "before_sha256": "5a7985d05908bb95335bf1e2442407ba31fe8566dd33d5d3523b11bd9330be9b",
+      "after_sha256": "2d12e33a76000f05203aab40bf983d9c2a6a941076cea2bfbf65cbe3ad650e6a",
+      "only_executable_change": {
+        "MaximumRecoveryTrackingErrorM": {
+          "old_m": 0.0001,
+          "new_m": 0.001
+        }
+      },
+      "comment_updated": true,
+      "unchanged_parameters": {
+        "HoldExcursionM": 2e-05,
+        "MaximumContactDriveCompensationM": 0.0001,
+        "RecoverySpeedMPerSec": 0.002,
+        "ClosureSpeedMPerSec": 0.009,
+        "recovery_max_physics_steps": 50,
+        "recovery_max_wall_sec": 0.25,
+        "bilateral_dwell_steps": 20,
+        "maximum_penetration_m": 0.0002
+      }
+    },
+    "plan_id": "d1c6908066e3",
+    "candidate_summary_from_cli": "rank=2 score=0.6725 gripper_width=0.1000m",
+    "prepare_passed": true,
+    "preflight_passed": true,
+    "execution_success": false,
+    "cli_result": "NO_GRASP_BEFORE_LIFT: GRASP_NOT_ESTABLISHED_BEFORE_LIFT",
+    "native_quality_reason": "CONTACT_NOT_STABLE",
+    "lift_executed": false,
+    "cleanup": "execution monitor finalized; jaws opened at descend endpoint",
+    "native_diagnostic": {
+      "total_close_samples": 987,
+      "saved_tail_samples": 64,
+      "stop_sequence": 36955,
+      "active_recovery_limit_m": 0.0010000000474974513,
+      "last_left_tracking_error_m": 8.091330528259277e-06,
+      "last_right_tracking_error_m": 4.153529152972624e-05,
+      "bilateral_proof_samples_in_saved_tail": 8,
+      "maximum_consecutive_bilateral_proof_samples_in_saved_tail": 3,
+      "required_bilateral_dwell_steps": 20,
+      "final_recovery_saved_sequence_span": 50,
+      "final_recovery_saved_wall_sec": 0.253244800000175,
+      "last_left_proved": true,
+      "last_right_proved": false,
+      "right_actuator_compensation_m": 9.999999747378752e-05
+    }
+  },
+  "new_candidate": {
+    "date": "2026-11-21",
+    "target_prompt": "the colorful cube",
+    "visual_model": "vision_layer4_frozen_42",
+    "parameter_change": {
+      "requested_change": "contact recovery deadline 0.25 seconds -> 1 second",
+      "before_sha256": "2d12e33a76000f05203aab40bf983d9c2a6a941076cea2bfbf65cbe3ad650e6a",
+      "after_sha256": "7e4ad549999327eb4bb688bf679649b3ac6d6dc35b65af7d5e19159402ab9cf9",
+      "only_executable_changes": {
+        "recovery_max_physics_steps": {
+          "old": 50,
+          "new": 200
+        },
+        "recovery_max_wall_sec": {
+          "old": 0.25,
+          "new": 1.0
+        }
+      },
+      "fixed_physics_step_sec": 0.005,
+      "unchanged_parameters": {
+        "maximum_recovery_tracking_error_m": 0.001,
+        "ordinary_hold_excursion_m": 2e-05,
+        "maximum_actuator_compensation_m": 0.0001,
+        "recovery_speed_m_per_sec": 0.002,
+        "closure_speed_m_per_sec": 0.009,
+        "maximum_sample_gap_sec": 0.25,
+        "bilateral_dwell_steps": 20,
+        "maximum_pad_penetration_m": 0.0002
+      }
+    },
+    "plan_id": "45e9b7c0e584",
+    "candidate_summary_from_cli": "rank=1 score=0.7239 gripper_width=0.0973m",
+    "prepare_passed": true,
+    "preflight_passed": true,
+    "execution_success": true,
+    "reported_lift_m": 0.08,
+    "native_contact_evidence": {
+      "sequence": 34408,
+      "dwell_steps": 20,
+      "left_gap_m": -1.6834895029893937e-05,
+      "right_gap_m": -3.168677865446703e-05,
+      "native_step_sec": 0.005
+    },
+    "holding_policy": "same_body_bilateral_native_and_visible_contact_for_20_steps_then_auxiliary_hold",
+    "final_attached": true
+  }
+}

@@ -1,0 +1,32 @@
+# Goal：PrepareGrasp 返回的不可猜测计划编号；服务端还会检查时效和现场状态。
+string plan_id
+# VLG execution remains impossible unless all four fields below match the
+# frozen plan and the caller confirms the exact Unity-only CLI phrase. CROG
+# clients leave them at their default false/empty values.
+bool confirm_unity_simulation
+string confirmation_phrase
+string execution_scene_contract_sha256
+string tool0_runtime_calibration_id
+---
+# Result：失败时 failed_stage 指明停止在哪一阶段，便于决定是否需要重新同步。
+bool success
+string message
+string failed_stage
+# 最后一个发给 Unity 的单调递增命令号。
+int64 final_command_id
+# 抬升并保持两秒后的 Unity 受检附着结果与物体实际高度变化。
+bool object_attached
+float64 object_lift_m
+# 实际被夹爪接触并附着的匿名句柄，必须与 Prepare 返回的句柄一致。
+string attached_object_handle
+# VLG-only audit fields. They stay empty/zero for CROG and for a request that
+# fails before authorization.
+string perception_backend
+string execution_scene_contract_sha256
+string execution_monitor_id
+uint32 completed_motion_segments
+bool post_action_score_valid
+---
+# Feedback：当前执行阶段及总进度。
+string stage
+float32 progress

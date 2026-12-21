@@ -1,0 +1,9 @@
+# Showcase copy: local network defaults replaced by loopback.
+# 底层诊断客户端默认值；正式运行时以 executor.yaml 的 Unity 地址为准。
+robotplatform_tcp:
+  host: "127.0.0.1"
+  port: 5005
+  connect_timeout_sec: 3.0
+  response_timeout_sec: 2.0
+  # 最大 JSON 包 4 MiB，可容纳控制消息；感知 JPEG 由桥接层沿用协议传输。
+  max_packet_size: 4194304

@@ -1,0 +1,126 @@
+# Goal：英文指代表达，以及可选的感知后端。
+string prompt
+# 空字符串由服务端按 default_backend 解析；当前默认仍为 crog。
+string backend
+---
+# Prepare 阶段绝不运动，只返回被冻结的感知结果和三段轨迹。
+bool success
+string message
+string plan_id
+# 实际使用的后端，以及该计划是否允许进入 Execute。
+string perception_backend
+bool execution_ready
+string execution_block_reason
+# VLG execution-grade evidence. Empty for CROG and for a VLG plan that did not
+# complete the frozen-grasp association/full-scene contract pipeline.
+string execution_scene_contract_sha256
+string execution_monitor_id
+string tool0_runtime_calibration_id
+# 感知帧与候选的跨进程关联信息。
+string sensor_frame_id
+int64 scene_revision
+string candidate_id
+float64 gripper_width_m
+# CROG 二维候选信息（像素原点在左上，角度单位为弧度）。VLG 时为 false/零值。
+bool has_image_plane_candidate
+# VLG v1.5 环境观测审计字段。CROG 返回空/零；observation_applied 只表示
+# 该次规划看到了临时 OctoMap，不等于 execution-grade 场景同步已经通过。
+string environment_id
+string environment_cloud_sha256
+uint32 environment_voxel_count
+bool environment_observation_applied
+# MoveIt updater 对同一 ROS 时间戳发布的 robot-model-filtered 点云回执。
+# receipt_sha256 同时绑定 environment_id、原始云、过滤云和后续 OctoMap 快照。
+string environment_filtered_cloud_sha256
+# Timestamp-independent digest used only to compare a later no-motion replay.
+string environment_filtered_content_sha256
+uint32 environment_filtered_point_count
+uint32 environment_filtered_serialized_bytes
+string environment_receipt_sha256
+bool environment_receipt_verified
+# Unity scene-observation lease binds the exact RGB/depth hashes and scene
+# revision to full non-robot collider change tracking. Its occupancy scope is
+# still single-view, so lease_verified does not imply scene_collision_sync_ok.
+string scene_lease_id
+string scene_lease_receipt_sha256
+string scene_fingerprint_sha256
+uint32 scene_tracked_collision_geometry_count
+string scene_change_tracking_scope
+string scene_occupancy_scope
+bool scene_observation_lease_verified
+bool full_scene_change_tracking_ok
+bool full_scene_occupancy_coverage_ok
+# v1.10 anonymous conservative collider grid captured only after candidate
+# freeze. It includes the target and is not yet installed into MoveIt.
+string scene_occupancy_snapshot_id
+string scene_occupancy_receipt_sha256
+string scene_occupancy_data_sha256
+string scene_occupancy_profile_id
+uint32 scene_occupancy_occupied_voxel_count
+uint32 scene_occupancy_total_voxel_count
+bool scene_occupancy_snapshot_verified
+bool scene_occupancy_declared_volume_complete
+# v1.11 derives a bounded target exclusion only from the RefTR mask surface,
+# exact RGB-D transform and anonymous collider grid. These fields prove the
+# deterministic derivation, not complete hidden-object separation.
+string predicted_target_exclusion_id
+string predicted_target_exclusion_profile_id
+string predicted_target_surface_sha256
+string predicted_target_exclusion_receipt_sha256
+string predicted_target_excluded_data_sha256
+string predicted_target_retained_data_sha256
+uint32 predicted_target_surface_point_count
+uint32 predicted_target_seed_voxel_count
+uint32 predicted_target_excluded_voxel_count
+uint32 predicted_target_retained_voxel_count
+bool predicted_target_exclusion_verified
+bool full_object_exclusion_coverage_ok
+# Exact target-excluded fixed-grid cloud installed for the final replan.
+string planning_occupancy_environment_id
+string planning_occupancy_receipt_sha256
+string planning_occupancy_octomap_sha256
+uint32 planning_occupancy_octomap_serialized_bytes
+bool planning_occupancy_applied
+# Every frozen trajectory segment is interpolated and checked through
+# MoveIt's read-only state-validity service against that same OctoMap.
+string frozen_trajectory_sweep_sha256
+uint32 frozen_trajectory_sweep_sample_count
+float64 frozen_trajectory_sweep_max_joint_step_rad
+bool frozen_trajectory_sweep_verified
+bool execution_scene_coverage_ok
+# MoveIt 实际用于本次三段规划的 OctoMap 快照。每段规划前后摘要都相同才为 true。
+# 这只证明 Plan-only 使用了同一份可见环境，不代表单目视野覆盖了完整执行场景。
+string environment_octomap_sha256
+uint32 environment_octomap_serialized_bytes
+bool environment_snapshot_verified
+bool scene_collision_sync_ok
+# tool0 几何的版本与执行级门禁。轴模型可用于 Plan-only；独立运动标定
+# 完成前 tool0_calibration_ok 必须保持 false。
+string tool_axis_calibration_id
+bool tool0_calibration_ok
+float64 candidate_quality
+uint32 candidate_rank
+float64 candidate_u
+float64 candidate_v
+float64 candidate_width_px
+float64 candidate_angle_rad
+# Unity 只在本次 Play 会话内有效的匿名句柄；不包含名称、类别或 Ground Truth。
+string object_handle
+# 感知抓取中心扣除 tool0 到夹取中心标定偏移后的三个 tool0 位姿。
+geometry_msgs/PoseStamped contact_pose
+geometry_msgs/PoseStamped pregrasp_pose
+geometry_msgs/PoseStamped lift_pose
+# 预抓取用 OMPL，下降和抬升用 Cartesian。
+trajectory_msgs/JointTrajectory pregrasp_trajectory
+trajectory_msgs/JointTrajectory descend_trajectory
+trajectory_msgs/JointTrajectory lift_trajectory
+float64 pregrasp_duration_sec
+float64 descend_duration_sec
+float64 lift_duration_sec
+# 相对规划起点的总偏移与三段连续轨迹相邻点跳变中的最大单关节变化。
+float64 max_joint_delta
+string debug_image_path
+---
+# Feedback：采图、推理、投影、各段规划的阶段和总进度。
+string stage
+float32 progress

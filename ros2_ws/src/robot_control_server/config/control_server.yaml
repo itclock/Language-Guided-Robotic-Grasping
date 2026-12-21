@@ -1,0 +1,32 @@
+# control_server 负责“规划 + 调用执行器 + 维护 CommandedState”，自身不连接 Unity。
+robot_control_server:
+  ros__parameters:
+    # 以下名称把外部 MoveToPose/Home 接口连接到 MoveIt 服务和唯一轨迹执行器。
+    move_action_name: "/robot_move_to_pose"
+    planner_service_name: "/robot_plan_motion"
+    executor_action_name: "/robot_execute_trajectory"
+    service_wait_timeout_sec: 10.0
+    # Home 的速度较低；tolerance 用于判断当前位置是否已经等于 Home。
+    home_service_name: "/robot_home"
+    home_planning_time: 5.0
+    home_velocity_scaling: 0.15
+    home_acceleration_scaling: 0.15
+    home_tolerance_rad: 0.0001
+    initial_state_valid: true
+    # 启动值只在 Unity 确实处于同一姿态时可信；运行中会由实际读数或验收终点更新。
+    initial_state_source: "configured_startup_state"
+    joint_state_topic: "/joint_states"
+    joint_state_publish_rate_hz: 20.0
+    # 仅补全 MoveIt/robot_state_publisher 的 2F-140 碰撞模型状态。该关节固定为
+    # 开爪规划姿态，不属于 CommandedState，也不会传给 Unity 六轴 executor。
+    planning_gripper_joint_name: "finger_joint"
+    planning_gripper_open_position_rad: 0.0
+    joints:
+      - shoulder_pan_joint
+      - shoulder_lift_joint
+      - elbow_joint
+      - wrist_1_joint
+      - wrist_2_joint
+      - wrist_3_joint
+    # Unity 场景从接近全零的 ArticulationBody 姿态启动；仿真模型必须物理上一致。
+    initial_joint_positions: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]

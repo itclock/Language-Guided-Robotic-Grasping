@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-25",
+  "prompt": "the green pear",
+  "model": "vision_layer4_frozen_42",
+  "attempt_count": 4,
+  "planning_refusals": 3,
+  "preflight_passes": 1,
+  "grasp_motion_executions": 0,
+  "second_attempt_confirmation_delay_sec": 30.812,
+  "attempts": [
+    {
+      "attempt": 1,
+      "prepare_passed": false,
+      "preflight_passed": false,
+      "plan_id": null,
+      "result": "no_feasible_candidate",
+      "errors": [
+        "ERROR: Prepare failed: code=PREPARE_FAILED stage=PLAN_VLG_RANK_5: No feasible VLG candidate: rank 1: no feasible symmetric branch: identity: seeded IK failed for target pose [moveit_error_code=-1, moveit_error_name=PLANNING_FAILED] (moveit_error_code=-1); closing-binormal-flipped: seeded IK failed for target pose [moveit_error_code=-1, moveit_error_name=PLANNING_FAILED] (moveit_error_code=-1); rank 2: no feasible symmetric branch: identity: seeded IK failed for target pose [moveit_error_code=-1, moveit_error_name=PLANNING_FAILED] (moveit_error_code=-1); closing-binormal-flipped: seeded IK failed for target pose [moveit_error_code=-1, moveit_error_name=PLANNING_FAILED] (moveit_error_code=-1); rank 3: no feasible symmetric branch: identity: contact tool0 is outside the configured base_link workspace; closing-binormal-flipped: contact tool0 is outside the configured base_link workspace; rank 4: no feasible symmetric branch: identity: contact tool0 is outside the configured base_link workspace; closing-binormal-flipped: contact tool0 is outside the configured base_link workspace; rank 5: no feasible symmetric branch: identity: pregrasp center is outside the configured base_link workspace; closing-binormal-flipped: pregrasp center is outside the configured base_link workspace"
+      ],
+      "native_closure_executed": false
+    },
+    {
+      "attempt": 2,
+      "prepare_passed": true,
+      "preflight_passed": true,
+      "plan_id": "439926206038",
+      "result": "preflight_authorization_expired",
+      "errors": [
+        "ERROR: Execution failed at AUTHORIZE_VLG_UNITY: VLG execution requires a fresh preflight authorization for this contract"
+      ],
+      "native_closure_executed": false
+    },
+    {
+      "attempt": 3,
+      "prepare_passed": false,
+      "preflight_passed": false,
+      "plan_id": null,
+      "result": "no_feasible_candidate",
+      "errors": [
+        "ERROR: Prepare failed: code=PREPARE_FAILED stage=PLAN_VLG_RANK_5: No feasible VLG candidate: rank 1: no feasible symmetric branch: identity: seeded IK failed for target pose [moveit_error_code=-1, moveit_error_name=PLANNING_FAILED] (moveit_error_code=-1); closing-binormal-flipped: seeded IK failed for target pose [moveit_error_code=-1, moveit_error_name=PLANNING_FAILED] (moveit_error_code=-1); rank 2: no feasible symmetric branch: identity: seeded IK failed for target pose [moveit_error_code=-1, moveit_error_name=PLANNING_FAILED] (moveit_error_code=-1); closing-binormal-flipped: seeded IK failed for target pose [moveit_error_code=-1, moveit_error_name=PLANNING_FAILED] (moveit_error_code=-1); rank 3: no feasible symmetric branch: identity: contact tool0 is outside the configured base_link workspace; closing-binormal-flipped: contact tool0 is outside the configured base_link workspace; rank 4: no feasible symmetric branch: identity: seeded IK failed for target pose [moveit_error_code=-1, moveit_error_name=PLANNING_FAILED] (moveit_error_code=-1); closing-binormal-flipped: seeded IK failed for target pose [moveit_error_code=-1, moveit_error_name=PLANNING_FAILED] (moveit_error_code=-1); rank 5: no feasible symmetric branch: identity: contact tool0 is outside the configured base_link workspace; closing-binormal-flipped: contact tool0 is outside the configured base_link workspace"
+      ],
+      "native_closure_executed": false
+    },
+    {
+      "attempt": 4,
+      "prepare_passed": false,
+      "preflight_passed": false,
+      "plan_id": null,
+      "result": "no_feasible_candidate",
+      "errors": [
+        "ERROR: Prepare failed: code=PREPARE_FAILED stage=PLAN_VLG_RANK_5: No feasible VLG candidate: rank 1: no feasible symmetric branch: identity: MoveIt planning failed, error_code=99999, error_name=FAILURE, planning_time_sec=0.033179 (moveit_error_code=99999); closing-binormal-flipped: MoveIt planning failed, error_code=99999, error_name=FAILURE, planning_time_sec=0.030113 (moveit_error_code=99999); rank 2: no feasible symmetric branch: identity: seeded IK joint jump exceeds safety limit for shoulder_pan_joint: delta=3.089606 rad, limit=3.000000 rad [moveit_error_code=-1, moveit_error_name=PLANNING_FAILED] (moveit_error_code=-1); closing-binormal-flipped: MoveIt planning failed, error_code=99999, error_name=FAILURE, planning_time_sec=0.135409 (moveit_error_code=99999); rank 3: no feasible symmetric branch: identity: seeded IK failed for target pose [moveit_error_code=-1, moveit_error_name=PLANNING_FAILED] (moveit_error_code=-1); closing-binormal-flipped: seeded IK failed for target pose [moveit_error_code=-1, moveit_error_name=PLANNING_FAILED] (moveit_error_code=-1); rank 4: no feasible symmetric branch: identity: contact tool0 is outside the configured base_link workspace; closing-binormal-flipped: contact tool0 is outside the configured base_link workspace; rank 5: no feasible symmetric branch: identity: contact tool0 is outside the configured base_link workspace; closing-binormal-flipped: contact tool0 is outside the configured base_link workspace"
+      ],
+      "native_closure_executed": false
+    }
+  ]
+}

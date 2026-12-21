@@ -1,0 +1,26 @@
+# Showcase copy: local network defaults replaced by loopback.
+# executor 是 Unity 5005 的唯一 TCP 所有者，同时负责轨迹定时采样和到位验收。
+robot_openloop_executor:
+  ros__parameters:
+    unity_host: "127.0.0.1"
+    unity_port: 5005
+    action_name: "/robot_execute_trajectory"
+    command_rate_hz: 50.0
+    # 三类超时分别保护建连、同步响应和异步 command_ack；pending 限制防止积压。
+    connect_timeout_sec: 3.0
+    response_timeout_sec: 2.0
+    async_ack_timeout_sec: 2.0
+    max_pending_commands: 50
+    verify_robot_info: true
+    # 发完最后一点不等于成功；必须连续若干次实际关节误差低于 tolerance。
+    goal_tolerance_rad: 0.02
+    settle_timeout_sec: 5.0
+    settle_poll_interval_sec: 0.1
+    settle_stable_samples: 3
+    joints:
+      - shoulder_pan_joint
+      - shoulder_lift_joint
+      - elbow_joint
+      - wrist_1_joint
+      - wrist_2_joint
+      - wrist_3_joint

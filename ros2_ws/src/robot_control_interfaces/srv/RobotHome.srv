@@ -1,0 +1,4 @@
+# 请求为空；Home 目标来自 control_server 参数。
+---
+bool success
+string message

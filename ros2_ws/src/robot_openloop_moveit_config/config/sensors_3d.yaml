@@ -1,0 +1,23 @@
+# One-shot, target-removed RGB-D observation published by the VLG orchestrator.
+# PointCloudOctomapUpdater removes robot geometry using the same MoveIt model
+# that is used for planning. No semantic labels or Unity collider identities
+# are present in this topic.
+#
+# Unity depth is generated from physics colliders while MoveIt self-filtering
+# uses the URDF collision meshes. Their boundaries are not pixel-identical.
+# A 3 cm model-space padding halo prevents those boundary samples from being
+# inserted into the OctoMap as obstacles. This is a generic robot self-filter:
+# it does not remove the table, target category, object handles, or any named
+# scene geometry. The halo is deliberately kept explicit and regression-tested.
+sensors:
+  - vlg_pointcloud
+
+vlg_pointcloud:
+  sensor_plugin: occupancy_map_monitor/PointCloudOctomapUpdater
+  point_cloud_topic: /robotplatform/vlg_environment_cloud
+  max_range: 3.0
+  point_subsample: 1
+  padding_offset: 0.03
+  padding_scale: 1.0
+  max_update_rate: 2.0
+  filtered_cloud_topic: /robotplatform/vlg_environment_cloud_filtered

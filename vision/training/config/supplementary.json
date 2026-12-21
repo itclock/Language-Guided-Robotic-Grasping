@@ -1,0 +1,19 @@
+{
+  "study_id": "stage1_supplementary_20261107",
+  "primary_config": "config/stage1.json",
+  "output": "runs/supplementary",
+  "updates": 1200,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "scope": "validation-only extension; do not revisit primary test or deploy",
+  "tasks": [
+    "complete_seed_matrix",
+    "vision_layer4",
+    "validation_diagnostics",
+    "fresh_process_recovery",
+    "report"
+  ]
+}

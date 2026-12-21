@@ -1,0 +1,78 @@
+{
+  "source": "experiment_state.json",
+  "dataset": {
+    "manifest_sha256": "affad0906c0c303958dff37ec975979c409e971cdd8c379428548164f7d6e849",
+    "states": 48,
+    "layouts": {
+      "train": 18,
+      "val": 3,
+      "test": 3
+    },
+    "language_rows": {
+      "train": 540,
+      "val": 90,
+      "test": 90
+    }
+  },
+  "selection": {
+    "metric": "validation five-target macro Mask IoU",
+    "scores": {
+      "frozen": 0.8183432906130814,
+      "full": 0.7734585512950055,
+      "top4": 0.7722507128704688
+    },
+    "selected_arm": "frozen",
+    "selected_seed": 42,
+    "selection_policy": "seed42 winner fixed before repeats/test; repeats assess stability, do not cherry-pick a seed"
+  },
+  "test_summary": {
+    "baseline_test_basic": {
+      "iou": 0.36681995209368784,
+      "dice": 0.42732255883245396,
+      "precision": 0.3947995547429579,
+      "recall": 0.49896468132891975,
+      "empty": 0.0,
+      "box_iou": 0.14084281373203023,
+      "box_accuracy_50": 0.06666666666666667,
+      "target_accuracy": 0.4444444444444445,
+      "wrong_target": 0.5111111111111111,
+      "background_only": 0.04444444444444444
+    },
+    "baseline_test_paraphrases": {
+      "iou": 0.38496781711328076,
+      "dice": 0.4612671723906381,
+      "precision": 0.40529235770665056,
+      "recall": 0.5657759303925243,
+      "empty": 0.0,
+      "box_iou": 0.15774459159701526,
+      "box_accuracy_50": 0.04444444444444444,
+      "target_accuracy": 0.45555555555555555,
+      "wrong_target": 0.5333333333333334,
+      "background_only": 0.01111111111111111
+    },
+    "selected_test_basic": {
+      "iou": 0.8383258690365849,
+      "dice": 0.8992499825040097,
+      "precision": 0.8862050158643768,
+      "recall": 0.9198130429923521,
+      "empty": 0.0,
+      "box_iou": 0.36743558126988785,
+      "box_accuracy_50": 0.4,
+      "target_accuracy": 0.9666666666666666,
+      "wrong_target": 0.03333333333333333,
+      "background_only": 0.0
+    },
+    "selected_test_paraphrases": {
+      "iou": 0.8323570462253933,
+      "dice": 0.8965372842760626,
+      "precision": 0.8772300466535548,
+      "recall": 0.9236113810899887,
+      "empty": 0.0,
+      "box_iou": 0.36833891076524483,
+      "box_accuracy_50": 0.33333333333333337,
+      "target_accuracy": 0.9666666666666666,
+      "wrong_target": 0.03333333333333333,
+      "background_only": 0.0
+    }
+  }
+}

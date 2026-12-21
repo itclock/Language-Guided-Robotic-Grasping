@@ -1,0 +1,39 @@
+{
+  "study_id": "stage1_20261106",
+  "project": "external/VL-Grasp",
+  "generator": "external/DatasetLab",
+  "python": "python",
+  "checkpoint": "external/VL-Grasp/assets/checkpoints/checkpoint_best_r50.pth",
+  "bert": "external/VL-Grasp/assets/pretrained/bert-base-uncased",
+  "dataset": "external/stage1_recognition/export",
+  "source_dataset": "external/stage1_recognition/source",
+  "output": "runs/stage1",
+  "img_size": 640,
+  "max_img_size": 640,
+  "seed": 42,
+  "batch_size": 1,
+  "accumulation": 4,
+  "head_lr": 1e-05,
+  "bert_lr": 1e-06,
+  "vision_lr": 1e-06,
+  "weight_decay": 0.0001,
+  "clip_norm": 0.1,
+  "amp": true,
+  "threads": 4,
+  "mask_threshold": 0.5,
+  "val_interval": 50,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "main_arms": [
+    "frozen",
+    "top4",
+    "full"
+  ],
+  "main_updates": 300,
+  "tiny_updates": 80,
+  "profile_updates": 30,
+  "max_seconds_per_run": 7200
+}

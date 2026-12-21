@@ -1,0 +1,31 @@
+# Read one stable Unity articulation pose and compare it with MoveIt FK.  This
+# action never sends a joint/gripper command.  Distinct poses must be supplied
+# by separately authorized motion before finalize_session can pass.
+bool reset_session
+bool finalize_session
+---
+bool success
+string message
+string failed_stage
+string session_id
+string sample_id
+bool sample_accepted
+uint32 sample_count
+string sample_sha256
+float64 position_error_m
+float64 orientation_error_deg
+float64 max_position_error_m
+float64 max_orientation_error_deg
+uint32 required_sample_count
+float64 minimum_joint_span_rad
+string[] coverage_joint_names
+float64[] coverage_joint_spans_rad
+bool fk_match
+bool coverage_ok
+string runtime_calibration_id
+bool tool0_calibration_ok
+# This remains zero by construction and makes the no-motion boundary explicit.
+uint32 motion_commands_sent
+---
+string stage
+float32 progress

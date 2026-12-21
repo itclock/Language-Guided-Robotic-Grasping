@@ -1,0 +1,28 @@
+# Pose 目标；use_joint_target=true 时改用下面的关节目标字段。
+geometry_msgs/PoseStamped target_pose
+bool use_joint_target
+string[] target_joint_names
+float64[] target_joint_positions
+# 必须显式提供完整起点，后端不会从时戳不可靠的 /joint_states 猜测。
+string[] start_joint_names
+float64[] start_joint_positions
+float64 planning_time
+float64 velocity_scaling
+float64 acceleration_scaling
+# OMPL 适合避障预抓取；Cartesian 适合短距离直线下降/抬升。
+uint8 PLANNING_MODE_OMPL=0
+uint8 PLANNING_MODE_CARTESIAN=1
+uint8 planning_mode
+# Cartesian 采样步长、保留兼容的跳变字段、最低完成比例和碰撞开关。
+float64 cartesian_eef_step
+float64 cartesian_jump_threshold
+float64 cartesian_min_fraction
+bool cartesian_avoid_collisions
+---
+bool success
+int32 moveit_error_code
+float64 planning_time
+string message
+trajectory_msgs/JointTrajectory trajectory
+# 非 Cartesian 请求为默认值；Cartesian 时表示实际完成路径比例。
+float64 cartesian_fraction

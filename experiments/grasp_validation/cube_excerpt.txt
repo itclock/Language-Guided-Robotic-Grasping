@@ -1,0 +1,24 @@
+backend: vlg
+prompt: 'the colorful cube'
+plan_id           : 5d14d0792992
+sensor frame      : 5-490a3e852abd498d87712c7ade3ccfb7
+candidate id      : 5-490a3e852abd498d87712c7ade3ccfb7:f60a753ecbf9:g0001
+trajectory sweep   : verified=True, samples=192, max_step=0.050000rad, sha256=73be753b49146c0997f1a7aa0b72dbe85f19ee1bc1a8ce27e0f30b8cf995c4e0
+model candidate    : rank=1 score=0.6747 gripper_width=0.1000m
+pregrasp tool0    : xyz=(-0.115881, -0.277624, 0.229025) quat=(0.742455, 0.581592, 0.294839, 0.153563)
+contact tool0     : xyz=(-0.054238, -0.266131, 0.151127) quat=(0.742455, 0.581592, 0.294839, 0.153563)
+lift tool0        : xyz=(-0.054238, -0.266131, 0.231127) quat=(0.742455, 0.581592, 0.294839, 0.153563)
+trajectory summary : pregrasp=124pts/12.299s, descend=39pts/3.714s, lift=28pts/2.696s
+PREFLIGHT PASS: lease=superseded_by_active_execution_scene_monitor, unchanged=True, occupancy_replay=False, target_exclusion=True, planning_occupancy=True, trajectory_sweep=True, full_occupancy=True, execution_ready=True
+[execute] AUTHORIZE_VLG_UNITY            1.0%
+[execute] OPEN_GRIPPER                   6.0%
+[execute] EXECUTE_PREGRASP              12.0%
+[execute] CHECK_AFTER_PREGRASP          36.0%
+[execute] EXECUTE_DESCEND               40.0%
+[execute] CHECK_AFTER_DESCEND           58.0%
+[execute] CLOSE_AND_ATTACH              62.0%
+[execute] EXECUTE_LIFT                  72.0%
+[execute] CHECK_AFTER_LIFT              88.0%
+[execute] COMPLETED                    100.0%
+SUCCESS: selected object lifted 0.0802 m; attached=True
+WSG_CONTACT_ESTABLISHED: sequence=671015;dwell_steps=20;left_gap_m=-5.765515211049628E-05;right_gap_m=-1.7322061540531085E-05

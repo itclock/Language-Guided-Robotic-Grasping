@@ -1,0 +1,202 @@
+{
+  "source": "2026-11-18 paired evaluation (selected fields)",
+  "date": "2026-11-18",
+  "dataset_manifest_sha256": "674e67ccc2e7a9fa939ab64bb09bfe7d0ab6a58b6d18e2f003e223ed69ffa303",
+  "protocol_sha256": "9d9c8d513a601a6847624944408a1bcde4170655137e8b78212a7eb617a4d885",
+  "dataset": {
+    "type": "freshly_generated_simulation_comparison",
+    "layouts": 6,
+    "views_per_layout": 2,
+    "expected_images": 12,
+    "targets": 5,
+    "expressions_per_target": 3,
+    "expected_requests_per_weight": 180,
+    "generation_seed": 20261118,
+    "layout_modes": [
+      "random",
+      "permutation"
+    ],
+    "camera_mode": "saved",
+    "variants": [
+      "clean"
+    ],
+    "evaluate_all_generated_splits": true,
+    "original_training_dataset_available": false
+  },
+  "inference": {
+    "engine": "VL-Grasp-main.engine.VisualGroundingModel",
+    "precision": "fp16",
+    "img_size": 640,
+    "max_img_size": 640,
+    "max_text_length": 30,
+    "mask_threshold": 0.5,
+    "device": "cuda",
+    "cpu_threads": 4,
+    "seed": 42,
+    "warmup_requests": 10,
+    "load_order": [
+      "original",
+      "new_layer4_frozen_42"
+    ],
+    "load_one_weight_at_a_time": true,
+    "timing": "CUDA synchronize before/after predict; excludes RGB file I/O, model load, GT metrics and output writing; includes tokenization, preprocessing, forward and mask/bbox postprocessing"
+  },
+  "weights": {
+    "original": {
+      "name": "checkpoint_best_r50",
+      "sha256": "689af093deca1e5682e48caf6ab5b149a363be5397e81d98769eb81bb5f2e973",
+      "macro": {
+        "iou": 0.37054202562023014,
+        "dice": 0.41454409762895894,
+        "precision": 0.3938730679060979,
+        "recall": 0.4531756207787132,
+        "empty": 0.005555555555555555,
+        "box_iou": 0.18385845817779714,
+        "box_accuracy_50": 0.18333333333333335,
+        "target_accuracy": 0.43888888888888894,
+        "wrong_target": 0.5111111111111111,
+        "background_only": 0.044444444444444446
+      },
+      "per_target": {
+        "cube": {
+          "iou": 0.3706053320130993,
+          "dice": 0.4443739093065527,
+          "precision": 0.4286472068875497,
+          "recall": 0.49862035895116286,
+          "empty": 0.0,
+          "box_iou": 0.15540997717392752,
+          "box_accuracy_50": 0.1111111111111111,
+          "target_accuracy": 0.4166666666666667,
+          "wrong_target": 0.5833333333333334,
+          "background_only": 0.0
+        },
+        "blue_coffee_mug": {
+          "iou": 0.10893823932208864,
+          "dice": 0.1306016814530885,
+          "precision": 0.11060893193721977,
+          "recall": 0.16563550663308804,
+          "empty": 0.0,
+          "box_iou": 0.0,
+          "box_accuracy_50": 0.0,
+          "target_accuracy": 0.16666666666666666,
+          "wrong_target": 0.8333333333333334,
+          "background_only": 0.0
+        },
+        "green_pear": {
+          "iou": 0.8383593696555308,
+          "dice": 0.9035738127172438,
+          "precision": 0.8894250195960157,
+          "recall": 0.923000978610537,
+          "empty": 0.0,
+          "box_iou": 0.5174234938060548,
+          "box_accuracy_50": 0.5,
+          "target_accuracy": 1.0,
+          "wrong_target": 0.0,
+          "background_only": 0.0
+        },
+        "red_soda_can": {
+          "iou": 0.5348071871104317,
+          "dice": 0.5941710846679099,
+          "precision": 0.5406841811097045,
+          "recall": 0.6786212596987783,
+          "empty": 0.0,
+          "box_iou": 0.22132711905047908,
+          "box_accuracy_50": 0.2777777777777778,
+          "target_accuracy": 0.6111111111111112,
+          "wrong_target": 0.38888888888888884,
+          "background_only": 0.0
+        },
+        "yellow_cereal_box": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "empty": 0.027777777777777776,
+          "box_iou": 0.025131700858524272,
+          "box_accuracy_50": 0.027777777777777776,
+          "target_accuracy": 0.0,
+          "wrong_target": 0.75,
+          "background_only": 0.22222222222222224
+        }
+      }
+    },
+    "tuned": {
+      "name": "vision_layer4_frozen_42",
+      "sha256": "0203aff9b283318e90ca61237ab1d474caa3cc65a60773a10b595536ae545c52",
+      "macro": {
+        "iou": 0.8071419311357465,
+        "dice": 0.8514752681759635,
+        "precision": 0.8724711172033113,
+        "recall": 0.8617078934320265,
+        "empty": 0.0,
+        "box_iou": 0.504755823044012,
+        "box_accuracy_50": 0.6500000000000001,
+        "target_accuracy": 0.9333333333333333,
+        "wrong_target": 0.06666666666666667,
+        "background_only": 0.0
+      },
+      "per_target": {
+        "cube": {
+          "iou": 0.9329362091960763,
+          "dice": 0.9649514106114815,
+          "precision": 0.9597539886883882,
+          "recall": 0.9704572775045945,
+          "empty": 0.0,
+          "box_iou": 0.7366907777858506,
+          "box_accuracy_50": 0.9722222222222223,
+          "target_accuracy": 1.0,
+          "wrong_target": 0.0,
+          "background_only": 0.0
+        },
+        "blue_coffee_mug": {
+          "iou": 0.8850357412772984,
+          "dice": 0.9387680048390356,
+          "precision": 0.9051061737947291,
+          "recall": 0.9753548405857756,
+          "empty": 0.0,
+          "box_iou": 0.6754727891787552,
+          "box_accuracy_50": 0.8333333333333334,
+          "target_accuracy": 1.0,
+          "wrong_target": 0.0,
+          "background_only": 0.0
+        },
+        "green_pear": {
+          "iou": 0.9264760318044143,
+          "dice": 0.9617297207176727,
+          "precision": 0.9508151984550905,
+          "recall": 0.9738087236685157,
+          "empty": 0.0,
+          "box_iou": 0.5686148453581593,
+          "box_accuracy_50": 0.7222222222222223,
+          "target_accuracy": 1.0,
+          "wrong_target": 0.0,
+          "background_only": 0.0
+        },
+        "red_soda_can": {
+          "iou": 0.7835811902545345,
+          "dice": 0.807674124966849,
+          "precision": 0.7951056735483927,
+          "recall": 0.8209953263432537,
+          "empty": 0.0,
+          "box_iou": 0.5371260668159864,
+          "box_accuracy_50": 0.7222222222222223,
+          "target_accuracy": 0.8333333333333334,
+          "wrong_target": 0.16666666666666666,
+          "background_only": 0.0
+        },
+        "yellow_cereal_box": {
+          "iou": 0.5076804831464085,
+          "dice": 0.5842530797447796,
+          "precision": 0.7515745515299558,
+          "recall": 0.5679232990579928,
+          "empty": 0.0,
+          "box_iou": 0.005874636081308361,
+          "box_accuracy_50": 0.0,
+          "target_accuracy": 0.8333333333333334,
+          "wrong_target": 0.16666666666666666,
+          "background_only": 0.0
+        }
+      }
+    }
+  }
+}

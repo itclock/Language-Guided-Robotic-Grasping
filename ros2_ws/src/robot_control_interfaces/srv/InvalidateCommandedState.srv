@@ -1,0 +1,5 @@
+# 记录谁以及为什么让规划起点失效，便于错误追踪。
+string source
+---
+bool success
+string message

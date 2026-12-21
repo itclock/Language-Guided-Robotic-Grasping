@@ -1,0 +1,54 @@
+{
+  "name": "vision_layer4_frozen_42",
+  "mode": "train",
+  "arm": "frozen",
+  "vision": "layer4",
+  "seed": 42,
+  "updates": 1200,
+  "dataset_sha256": "affad0906c0c303958dff37ec975979c409e971cdd8c379428548164f7d6e849",
+  "hyperparameters": {
+    "batch_size": 1,
+    "accumulation": 4,
+    "head_lr": 1e-05,
+    "vision_lr": 1e-06,
+    "weight_decay": 0.0001,
+    "clip_norm": 0.1,
+    "amp": true,
+    "val_interval": 50,
+    "max_img_size": 640,
+    "mask_threshold": 0.5
+  },
+  "status": "completed",
+  "frozen_before": {
+    "sha256": "a83a5337f5953391d77446ef16db59dce30d64b9adde79f231804d14d5308be9",
+    "elements": 117994944
+  },
+  "frozen_after": {
+    "sha256": "a83a5337f5953391d77446ef16db59dce30d64b9adde79f231804d14d5308be9",
+    "elements": 117994944
+  },
+  "changed_parameter_probes": {
+    "bert": 0,
+    "vision": 10,
+    "task": 250
+  },
+  "trainable_by_role": {
+    "vision": 14942208,
+    "task": 28053661
+  },
+  "skipped_updates": 0,
+  "best_sha256": "0203aff9b283318e90ca61237ab1d474caa3cc65a60773a10b595536ae545c52",
+  "best_update": 1150,
+  "best_validation": {
+    "iou": 0.8024581805196848,
+    "dice": 0.8649233471754616,
+    "precision": 0.8705044430415582,
+    "recall": 0.891820539773035,
+    "empty": 0.0,
+    "box_iou": 0.4114718489565613,
+    "box_accuracy_50": 0.6000000000000001,
+    "target_accuracy": 0.9666666666666668,
+    "wrong_target": 0.03333333333333333,
+    "background_only": 0.0
+  }
+}

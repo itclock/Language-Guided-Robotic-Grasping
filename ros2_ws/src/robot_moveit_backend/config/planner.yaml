@@ -1,0 +1,14 @@
+# MoveIt 后端只返回轨迹：OMPL 做预抓取，Cartesian 做直线下降和抬升。
+robot_moveit_backend:
+  ros__parameters:
+    service_name: "/robot_plan_motion"
+    planning_group: "ur_manipulator"
+    end_effector_link: "tool0"
+    default_reference_frame: "base_link"
+    wait_for_move_group_sec: 30.0
+    default_planning_time: 5.0
+    # 请求未给合法缩放值时使用的默认速度/加速度比例。
+    default_velocity_scaling: 0.2
+    default_acceleration_scaling: 0.2
+    # 位姿 IK 解相对起点的单关节跳变上限；覆盖桌面可达域，同时保持小于 pi。
+    max_pose_ik_joint_delta: 3.0

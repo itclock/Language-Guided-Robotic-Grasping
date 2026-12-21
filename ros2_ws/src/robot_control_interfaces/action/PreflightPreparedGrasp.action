@@ -1,0 +1,74 @@
+# Read-only validation of one cached PrepareGrasp result. This action never
+# opens/closes the gripper, submits a trajectory, consumes the plan, or enables
+# execution. It currently accepts VLG plans only.
+string plan_id
+---
+bool success
+string message
+string failed_stage
+string perception_backend
+# Monotonic-time plan lease.
+bool plan_fresh
+float64 plan_age_sec
+float64 plan_ttl_sec
+# Expiring Unity lease for the exact RGB-D frame and non-robot collision state.
+string scene_lease_id
+string scene_lease_receipt_sha256
+bool scene_lease_valid
+string scene_lease_reason
+float64 scene_lease_age_sec
+float64 scene_lease_remaining_ttl_sec
+bool scene_unchanged
+bool full_scene_change_tracking_ok
+bool full_scene_occupancy_coverage_ok
+# Original/replayed anonymous collider-grid binding. Replay equality proves
+# current data stability inside the lease, not MoveIt execution coverage.
+string scene_occupancy_snapshot_id
+string original_scene_occupancy_receipt_sha256
+string replay_scene_occupancy_receipt_sha256
+string original_scene_occupancy_data_sha256
+string replay_scene_occupancy_data_sha256
+uint32 scene_occupancy_occupied_voxel_count
+uint32 scene_occupancy_total_voxel_count
+bool scene_occupancy_snapshot_verified
+bool scene_occupancy_replay_verified
+bool scene_occupancy_declared_volume_complete
+# Recomputed predicted target exclusion and target-excluded planning map.
+string predicted_target_exclusion_id
+string predicted_target_exclusion_receipt_sha256
+uint32 predicted_target_excluded_voxel_count
+uint32 predicted_target_retained_voxel_count
+bool predicted_target_exclusion_verified
+bool full_object_exclusion_coverage_ok
+string original_planning_occupancy_receipt_sha256
+string replay_planning_occupancy_receipt_sha256
+string original_planning_occupancy_octomap_sha256
+string replay_planning_occupancy_octomap_sha256
+bool planning_occupancy_replay_verified
+string frozen_trajectory_sweep_sha256
+uint32 frozen_trajectory_sweep_sample_count
+bool frozen_trajectory_sweep_verified
+bool execution_scene_coverage_ok
+# Read-only Unity checks performed immediately before environment replay.
+bool sensor_frame_valid
+bool robot_ready
+bool robot_start_state_valid
+float64 max_start_joint_error_rad
+bool tool_contract_valid
+# Original Prepare receipt and this preflight's independently replayed receipt.
+bool environment_receipt_verified
+bool environment_replay_verified
+string environment_id
+string original_receipt_sha256
+string replay_receipt_sha256
+string original_filtered_content_sha256
+string replay_filtered_content_sha256
+string original_octomap_sha256
+string replay_octomap_sha256
+# These execution-grade gates intentionally remain false in this release.
+bool scene_collision_sync_ok
+bool tool0_calibration_ok
+bool execution_ready
+---
+string stage
+float32 progress

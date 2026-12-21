@@ -1,0 +1,4 @@
+[WARN] [1794985416.337316669] [robot_control_server]: WSG planning state withheld: WSG_SESSION_CHANGED_RESYNC_REQUIRED
+[WARN] [1794985416.377323601] [robot_control_server]: WSG planning state withheld: COMMANDED_STATE_INVALID
+[INFO] [1794985514.727577988] [robot_moveit_backend.moveit.ros.current_state_monitor]: Didn't receive robot state (joint angles) with recent timestamp within 1.000000 seconds. Requested time 1794985513.727326, but latest received state has time 0.000000.
+[ERROR] [1794985514.727658650] [robot_moveit_backend.moveit.ros.move_group_interface]: Failed to fetch current robot state

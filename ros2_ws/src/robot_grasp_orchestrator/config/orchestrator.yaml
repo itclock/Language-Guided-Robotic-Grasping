@@ -1,0 +1,81 @@
+# Showcase copy: local network defaults replaced by loopback.
+# 抓取编排器串联 Unity 感知、Windows CROG、MoveIt 和夹爪，但不直接占用 5005。
+robot_grasp_orchestrator:
+  ros__parameters:
+    # 旧 Goal 的 backend 为空时仍走 CROG，保证 v1.3.0 行为不变。
+    default_backend: "crog"
+    crog_host: "127.0.0.1"
+    crog_port: 5007
+    vlg_host: "127.0.0.1"
+    vlg_port: 5009
+    vlg_timeout_sec: 120.0
+    vlg_profile_id: "default-v1"
+    vlg_top_k: 5
+    vlg_request_seed: 42
+    # RefTR prediction is the only target mask used here.  The cloud contains
+    # no Unity object names, handles, collider IDs, transforms, or partitions.
+    vlg_environment_cloud_topic: "/robotplatform/vlg_environment_cloud"
+    # PointCloudOctomapUpdater publishes the URDF-self-filtered cloud here.
+    # ROS requires an exact source timestamp match before accepting the map.
+    vlg_environment_filtered_cloud_topic: "/robotplatform/vlg_environment_cloud_filtered"
+    vlg_environment_voxel_size_m: 0.01
+    vlg_environment_min_depth_m: 0.05
+    vlg_environment_max_depth_m: 3.0
+    vlg_environment_target_padding_px: 2
+    vlg_environment_min_voxels: 20
+    # Larger anonymous collider grids are transferred in deterministic
+    # far-to-near batches. Each batch needs its own self-filter acknowledgement.
+    vlg_environment_max_points_per_cloud: 24000
+    # Must remain at least 1 / sensors_3d.yaml:max_update_rate (2 Hz).
+    vlg_environment_inter_batch_delay_sec: 0.55
+    vlg_environment_sync_timeout_sec: 5.0
+    # v1.11 rechecks the final frozen trajectories against the exact
+    # target-excluded occupancy map. The service is read-only and interpolates
+    # joint space so no unchecked step exceeds 0.05 rad.
+    vlg_trajectory_sweep_group_name: "ur_manipulator"
+    vlg_trajectory_sweep_max_joint_step_rad: 0.05
+    vlg_trajectory_sweep_max_samples: 4096
+    vlg_trajectory_sweep_timeout_sec: 10.0
+    quality_threshold: 0.4
+    # top_k 仅保留在调试叠加图/离线分析中；在线控制固定使用模型 rank-1。
+    top_k: 5
+    plan_ttl_sec: 120.0
+    # The normal/default code path is false. This release profile opts in only
+    # to the separately authenticated UR3_Unity Editor execution path; hardware
+    # and raw VLG Action requests remain rejected by independent runtime gates.
+    vlg_unity_execution_enabled: true
+    vlg_execution_plan_ttl_sec: 45.0
+    vlg_preflight_authorization_ttl_sec: 90.0
+    # contact 上方 10 cm 为预抓取；抓住后垂直抬升 8 cm，至少验收 5 cm。
+    pregrasp_clearance_m: 0.10
+    lift_distance_m: 0.08
+    min_verified_lift_m: 0.05
+    joint_start_tolerance_rad: 0.01
+    # 执行前/后的关节误差和最大关节规划变化保护。
+    joint_finish_tolerance_rad: 0.03
+    # 当前可达桌面可能要求底座从导入零位旋转约 2.8 rad，因此上限取 3.0 且低于 pi。
+    max_plan_joint_delta_rad: 3.0
+    max_grasp_width_m: 0.115
+    # 通用 base_link 几何工作区，不是物体 ROI，也不含名称、类别或真值。
+    vlg_workspace_min_xyz_m: [-0.8, -0.8, -0.05]
+    vlg_workspace_max_xyz_m: [0.8, 0.8, 0.8]
+    planning_time_sec: 5.0
+    # 三段轨迹使用较低速度；Cartesian 每 5 mm 采样并要求至少完成 98%。
+    velocity_scaling: 0.05
+    acceleration_scaling: 0.05
+    cartesian_eef_step_m: 0.005
+    cartesian_min_fraction: 0.98
+    hold_after_lift_sec: 2.0
+    # Runtime calibration compares Unity articulation transforms with MoveIt FK.
+    # The inspection Action never moves; collect four independently authorized,
+    # stationary poses spanning all three wrist joints before finalization.
+    tool0_position_tolerance_m: 0.01
+    tool0_orientation_tolerance_deg: 2.0
+    tool0_calibration_min_samples: 4
+    tool0_calibration_min_joint_span_rad: 0.04
+    tool0_calibration_coverage_joints:
+      - wrist_1_joint
+      - wrist_2_joint
+      - wrist_3_joint
+    # 调试叠加图保存目录；波浪号由节点按 Linux 用户目录展开。
+    debug_directory: "~/robot_ws/grasp_debug"
